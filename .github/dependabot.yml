@@ -7,6 +7,7 @@ updates:
     open-pull-requests-limit: 99
     cooldown:
       default-days: 7
+    # `allow` is an allowlist: anything not matched here is never updated.
     allow:
       - dependency-type: "production"
       - dependency-type: "development"
