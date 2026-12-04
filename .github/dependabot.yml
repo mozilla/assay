@@ -7,6 +7,15 @@ updates:
     open-pull-requests-limit: 99
     cooldown:
       default-days: 7
+    # `allow` is an allowlist: anything not matched here is never updated.
+    allow:
+      - dependency-type: "production"
+      - dependency-type: "development"
+        update-types:
+          # Let's ignore "semver-patch" releases for dev dependencies to reduce
+          # the amount of PRs we get every day.
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -14,7 +23,7 @@ updates:
     groups:
       ssdlc-actions:
         patterns:
-          - "mozilla/ssdlc-actions/*"      
+          - "mozilla/ssdlc-actions/*"
     cooldown:
       default-days: 7
     open-pull-requests-limit: 99
