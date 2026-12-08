@@ -122,9 +122,6 @@ describe("addonController.ts", async () => {
     if (fs.existsSync(downloadedFilePath)) {
       await fs.promises.rm(downloadedFilePath, { recursive: true });
     }
-  });
-
-  after(async () => {
     if (fs.existsSync(extractedVersionFolder)) {
       await fs.promises.rm(extractedVersionFolder, { recursive: true });
     }
