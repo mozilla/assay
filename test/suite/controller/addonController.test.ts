@@ -110,7 +110,7 @@ describe("addonController.ts", async () => {
       sidebarControllerStub,
     );
     if (!fs.existsSync(workspaceFolder)) {
-      fs.promises.mkdir(workspaceFolder);
+      await fs.promises.mkdir(workspaceFolder);
     }
   });
 
@@ -122,9 +122,6 @@ describe("addonController.ts", async () => {
     if (fs.existsSync(downloadedFilePath)) {
       await fs.promises.rm(downloadedFilePath, { recursive: true });
     }
-  });
-
-  after(async () => {
     if (fs.existsSync(extractedVersionFolder)) {
       await fs.promises.rm(extractedVersionFolder, { recursive: true });
     }
@@ -444,8 +441,8 @@ describe("addonController.ts", async () => {
     });
 
     it("should overwrite an existing addon.", async () => {
-      fs.promises.mkdir(extractedworkspaceFolder);
-      fs.promises.mkdir(extractedVersionFolder);
+      await fs.promises.mkdir(extractedworkspaceFolder);
+      await fs.promises.mkdir(extractedVersionFolder);
 
       // create a file in the version folder
       fs.writeFileSync(
@@ -480,8 +477,8 @@ describe("addonController.ts", async () => {
     });
 
     it("should not overwrite an existing addon.", async () => {
-      fs.promises.mkdir(extractedworkspaceFolder);
-      fs.promises.mkdir(extractedVersionFolder);
+      await fs.promises.mkdir(extractedworkspaceFolder);
+      await fs.promises.mkdir(extractedVersionFolder);
 
       // create a file in the version folder
       fs.writeFileSync(
