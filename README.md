@@ -2,7 +2,7 @@
 
 # Welcome to **Assay**!
 
-[![CircleCI](https://dl.circleci.com/status-badge/img/gh/mozilla/assay/tree/main.png)](https://dl.circleci.com/status-badge/redirect/gh/mozilla/assay/tree/main)
+[![CI](https://github.com/mozilla/assay/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mozilla/assay/actions/workflows/ci.yml)
 
 > Assay: The testing of a metal (Addon) or ore (Addon) to determine its ingredients (functionalities) and quality (quality).
 
